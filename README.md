@@ -35,3 +35,10 @@ Azul `#344D8B` · Verde `#00A20E` · Laranja `#FB6701` · Fonte Poppins (hospeda
 Ao receber o MIV, substitua `assets/img/logo-iktus.svg` pelo arquivo oficial com o mesmo nome.
 
 Bootstrap 5.3.3 (licença MIT).
+
+## Acessibilidade (meta: WCAG 2.2 AA)
+
+- Texto laranja pequeno usa `--dc-orange-t` (`#B84A00`); sobre fundo laranja `#FB6701`, o texto é azul-escuro (`#1B2A52`).
+- Diagramas `<svg role="img">`: o `aria-label` precisa descrever o conteúdo do desenho. Ícones decorativos usam `aria-hidden="true"`.
+- Tabelas têm `<caption>` e `scope`; áreas com rolagem têm `tabindex="0"`, `role="region"` e `aria-label`.
+- O `build.py` acrescenta o aviso "(abre em nova aba)" aos links com `target="_blank"`.

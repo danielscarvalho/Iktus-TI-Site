@@ -38,6 +38,12 @@ def whatsapp(pagina):
     return f"https://wa.me/{WHATSAPP}?text=" + quote(f"Olá! Gostaria de saber mais sobre {sobre} da Iktus.", safe="")
 
 
+def nova_aba(html):
+    """Avisa leitores de tela que o link abre em nova aba."""
+    return re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>',
+                  r'\1\2<span class="visually-hidden"> (abre em nova aba)</span></a>', html, flags=re.S)
+
+
 def pagina(arq):
     nome, corpo = arq.name, arq.read_text(encoding="utf-8")
     titulo = re.search(r"<!-- titulo: (.*?) -->", corpo).group(1)
@@ -87,11 +93,11 @@ def pagina(arq):
 <header class="site-header">
  <div class="topbar bg-white border-bottom">
   <div class="container d-flex align-items-center gap-4 py-3">
-   <a class="logo" href="{b or './'}" aria-label="Iktus, página inicial"><img src="{b}assets/img/logo-iktus.svg" alt="Iktus TI" width="150" height="64"></a>
-   <ul class="list-unstyled d-none d-lg-flex gap-4 ms-auto mb-0 small lh-sm">
-    <li><small><b>Emergências</b>(11) 5021-5252</small></li>
-    <li><small><b>Atendimento</b>08:00 às 20:00 (seg. a sex.)</small></li>
-    <li><small><b>Localização</b>São Paulo, SP</small></li>
+   <a class="logo" href="{b or './'}" aria-label="Iktus TI, página inicial"><img src="{b}assets/img/logo-iktus.svg" alt="Iktus TI" width="150" height="64"></a>
+   <ul role="list" class="list-unstyled d-none d-lg-flex gap-4 ms-auto mb-0 small lh-sm">
+    <li><small><b>Emergências</b> <a href="tel:+551150215252">(11) 5021-5252</a></small></li>
+    <li><small><b>Atendimento</b> 08:00 às 20:00 (seg. a sex.)</small></li>
+    <li><small><b>Localização</b> São Paulo, SP</small></li>
    </ul>
    <a class="btn btn-dc d-none d-md-inline-block ms-auto ms-lg-0" href="{wa}" target="_blank" rel="noopener">Solicite um orçamento</a>
   </div>
@@ -109,7 +115,7 @@ def pagina(arq):
   </div>
  </nav>
 </header>
-<main id="conteudo">
+<main id="conteudo" tabindex="-1">
 {corpo}
 </main>
 <footer class="site-footer bg-white">
@@ -120,7 +126,7 @@ def pagina(arq):
   <div class="col-md-6 col-lg-4"><h2>Contato</h2>
    <address><p class="mb-1">Av. Eng. Armando de Arruda Pereira, 2937, Bloco C, Sala 523<br>Jabaquara, São Paulo, SP · CEP 04309-011</p>
    <p class="mb-1"><a href="tel:+551150215252">(11) 5021-5252</a> · <a href="{wa}" target="_blank" rel="noopener">WhatsApp (11) 93278-7401</a></p><p class="mb-0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></address></div>
-  <nav class="col-lg-3" aria-label="Rodapé"><h2>Serviços</h2><ul>{rodape}</ul></nav>
+  <nav class="col-lg-3" aria-label="Serviços no rodapé"><h2>Serviços</h2><ul role="list">{rodape}</ul></nav>
  </div></div>
  <div class="copy"><div class="container py-3 d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Iktus · Soluções para ambientes de missão crítica</span><nav class="legal-links" aria-label="Textos legais">{legal}</nav></div></div>
 </footer>
@@ -149,10 +155,12 @@ def pagina_legal(arq):
 <link rel="stylesheet" href="../assets/css/iktus.css">
 </head>
 <body>
-<main class="legal">
-<a class="logo" href="../" aria-label="Iktus, página inicial"><img src="../assets/img/logo-iktus.svg" alt="Iktus TI" width="150" height="64"></a>
+<div class="legal">
+<header><a class="logo" href="../" aria-label="Iktus TI, página inicial"><img src="../assets/img/logo-iktus.svg" alt="Iktus TI" width="150" height="64"></a></header>
+<main>
 {corpo}
 </main>
+</div>
 </body>
 </html>
 '''
@@ -161,7 +169,7 @@ def pagina_legal(arq):
 def main():
     urls = []
     for arq in sorted((ROOT / "src/paginas").glob("*.html")):
-        (ROOT / arq.name).write_text(pagina(arq), encoding="utf-8")
+        (ROOT / arq.name).write_text(nova_aba(pagina(arq)), encoding="utf-8")
         if arq.name != "404.html":
             urls.append(SITE + ("/" if arq.name == "index.html" else f"/{arq.name}"))
         print("ok", arq.name)
