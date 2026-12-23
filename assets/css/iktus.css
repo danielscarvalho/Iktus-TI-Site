@@ -119,7 +119,7 @@ main:focus{outline:0}
 .navbar-dc .nav-link{white-space:nowrap}
 #servicos{scroll-margin-top:1rem}
 .front{font-size:1.15rem;color:var(--dc-ink);margin-bottom:1rem}
-.svc{display:block;height:100%;background:#F6F6F6;border-top:5px solid var(--dc-green);border-radius:8px;padding:1.4rem;box-shadow:0 1px 4px rgba(43,47,58,.22);color:var(--dc-text);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.svc{display:block;height:100%;background:#F6F6F6;border-top:5px solid var(--dc-green);border-radius:0;padding:1.4rem;box-shadow:0 1px 4px rgba(43,47,58,.22);color:var(--dc-text);text-decoration:none;transition:box-shadow .2s,transform .2s}
 .svc:hover{box-shadow:0 6px 18px rgba(52,77,139,.25);transform:translateY(-2px);color:var(--dc-text)}
 .svc h4{font-size:1.45rem;font-weight:700;line-height:1.2;color:var(--dc-navy);margin:0}
 .svc span{display:block;font-size:.88rem;font-weight:600;color:var(--dc-ink);margin:.2rem 0 .7rem;line-height:1.45;text-wrap:wrap}
