@@ -24,6 +24,12 @@ NAV = [
     ("cloud.html", "Cloud", "Cloud Computing e FinOps"),
     ("seguranca-informacao.html", "Segurança", "Segurança da Informação (ISO 27001/27002)"),
 ]
+# textos legais: páginas simples em legal/, com link no rodapé
+LEGAL = [
+    ("politica-privacidade.html", "Política de Privacidade"),
+    ("termos-uso.html", "Termos de Uso"),
+    ("cookies.html", "Cookies"),
+]
 NOMES = {f: n for f, _, n in NAV}
 
 
@@ -46,6 +52,7 @@ def pagina(arq):
     atual = lambda f: ' active" aria-current="page' if f == nome else ""
     menu = "".join(f'\n     <li class="nav-item"><a class="nav-link{atual(f)}" href="{b}{f}">{r}</a></li>' for f, r, _ in NAV)
     rodape = "".join(f'\n   <li><a href="{b}{f}">{n}</a></li>' for f, _, n in NAV)
+    legal = "".join(f'<a href="{b}legal/{f}">{n}</a>' for f, n in LEGAL)
     org = {"@type": "Organization", "name": "Iktus", "url": SITE + "/", "logo": SITE + "/assets/img/logo-iktus.png",
            "parentOrganization": {"@type": "Organization", "name": "DatacriticalTI", "url": "https://www.datacriticalti.com.br/"}}
     ld = {"@context": "https://schema.org", **org} if home else {
@@ -115,9 +122,37 @@ def pagina(arq):
    <p class="mb-1"><a href="tel:+551150215252">(11) 5021-5252</a> · <a href="{wa}" target="_blank" rel="noopener">WhatsApp (11) 93278-7401</a></p><p class="mb-0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></address></div>
   <nav class="col-lg-3" aria-label="Rodapé"><h2>Serviços</h2><ul>{rodape}</ul></nav>
  </div></div>
- <div class="copy"><div class="container py-3">© 2026 Iktus · Soluções para ambientes de missão crítica</div></div>
+ <div class="copy"><div class="container py-3 d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Iktus · Soluções para ambientes de missão crítica</span><nav class="legal-links" aria-label="Textos legais">{legal}</nav></div></div>
 </footer>
 <script src="{b}assets/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
+'''
+
+
+def pagina_legal(arq):
+    corpo = arq.read_text(encoding="utf-8")
+    titulo = re.search(r"<!-- titulo: (.*?) -->", corpo).group(1)
+    desc = re.search(r"<!-- descricao: (.*?) -->", corpo).group(1)
+    corpo = re.sub(r"<!-- (?:titulo|descricao): .*? -->\n", "", corpo).strip()
+    corpo = corpo.replace("{{PROVEDORES}}", (arq.parent / "_provedores.html").read_text(encoding="utf-8").strip())
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo} | Iktus</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}/legal/{arq.name}">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/iktus.css">
+</head>
+<body>
+<main class="legal">
+<a class="logo" href="../" aria-label="Iktus, página inicial"><img src="../assets/img/logo-iktus.svg" alt="Iktus TI" width="150" height="64"></a>
+{corpo}
+</main>
 </body>
 </html>
 '''
@@ -130,6 +165,11 @@ def main():
         if arq.name != "404.html":
             urls.append(SITE + ("/" if arq.name == "index.html" else f"/{arq.name}"))
         print("ok", arq.name)
+    (ROOT / "legal").mkdir(exist_ok=True)
+    for f, _ in LEGAL:
+        (ROOT / "legal" / f).write_text(pagina_legal(ROOT / "src/legal" / f), encoding="utf-8")
+        urls.append(f"{SITE}/legal/{f}")
+        print("ok legal/" + f)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f" <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")

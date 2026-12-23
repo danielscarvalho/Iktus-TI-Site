@@ -7,6 +7,7 @@ Site estático da **Iktus**, uma empresa DatacriticalTI: https://www.iktusit.com
 | Caminho | Conteúdo |
 |---|---|
 | `src/paginas/` | Conteúdo de cada página (edite aqui) |
+| `src/legal/` | Política de Privacidade, Termos de Uso e Cookies (gerados em `legal/`) |
 | `src/build.py` | Menu, cabeçalho, rodapé, contatos e SEO; gera as páginas da raiz |
 | `*.html`, `sitemap.xml`, `robots.txt` | Arquivos gerados, servidos pelo GitHub Pages |
 | `assets/css/iktus.css` | Cores, tipografia e componentes |

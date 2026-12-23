@@ -126,3 +126,8 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--dc-orange);outline-of
 .group-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .site-footer .logo-f{width:170px;height:auto}
 @media (min-width:1200px) and (max-width:1399.98px){.navbar-dc .nav-link{padding:.9rem .72rem!important}}
+.legal-links{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem}
+.legal{max-width:800px;margin-inline:auto;padding:2rem 1.25rem 4rem;overflow-wrap:break-word}
+.legal .logo{display:inline-block;margin-bottom:2rem}
+.legal h1{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:700;color:var(--dc-navy);margin-bottom:1.25rem}
+.legal h2{font-size:1.1rem;margin:2rem 0 .6rem}
