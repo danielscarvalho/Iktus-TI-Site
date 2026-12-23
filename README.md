@@ -1,0 +1,36 @@
+# Site da Iktus
+
+Site estático da **Iktus**, uma empresa DatacriticalTI: https://www.iktusit.com.br
+
+## Estrutura
+
+| Caminho | Conteúdo |
+|---|---|
+| `src/paginas/` | Conteúdo de cada página (edite aqui) |
+| `src/build.py` | Menu, cabeçalho, rodapé, contatos e SEO; gera as páginas da raiz |
+| `*.html`, `sitemap.xml`, `robots.txt` | Arquivos gerados, servidos pelo GitHub Pages |
+| `assets/css/iktus.css` | Cores, tipografia e componentes |
+| `assets/img/logo-iktus.svg` | Logo (cabeçalho e rodapé) |
+| `CNAME` | Domínio do GitHub Pages |
+
+## Editar e testar
+
+```bash
+python3 src/build.py          # usa só a biblioteca padrão
+python3 -m http.server 8000   # http://localhost:8000
+```
+
+## Publicar
+
+1. **Settings > Pages**: Source `Deploy from a branch`, branch `main`, pasta `/ (root)`.
+2. No DNS de `iktusit.com.br`:
+   - `www` · CNAME · `danielscarvalho.github.io`
+   - domínio raiz · A · `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+3. De volta em **Settings > Pages**, marque **Enforce HTTPS** quando o certificado for emitido.
+
+## Marca
+
+Azul `#344D8B` · Verde `#00A20E` · Laranja `#FB6701` · Fonte Poppins (hospedada no site, licença OFL).
+Ao receber o MIV, substitua `assets/img/logo-iktus.svg` pelo arquivo oficial com o mesmo nome.
+
+Bootstrap 5.3.3 (licença MIT).
