@@ -141,3 +141,5 @@ main:focus{outline:0}
 .cta .btn-dc-ghost:hover,.cta .btn-dc-ghost:focus{background:var(--dc-navy-dd);color:#fff}
 .site-footer .group-line a{color:var(--dc-navy);text-decoration:underline}
 @media (forced-colors:active){.btn-dc,.svc,.card-dc,.step{border:1px solid}}
+.mapa{display:block;width:100%;height:380px;border:1px solid var(--dc-line);border-radius:8px;background:#fff}
+@media (max-width:575.98px){.mapa{height:300px}}
