@@ -30,6 +30,7 @@ LEGAL = [
     ("termos-uso.html", "Termos de Uso"),
     ("cookies.html", "Cookies"),
 ]
+MIV = "docs/iktusTI-MIV-Plataforma-de-Marca.pdf"
 NOMES = {f: n for f, _, n in NAV}
 
 
@@ -59,6 +60,7 @@ def pagina(arq):
     menu = "".join(f'\n     <li class="nav-item"><a class="nav-link{atual(f)}" href="{b}{f}">{r}</a></li>' for f, r, _ in NAV)
     rodape = "".join(f'\n   <li><a href="{b}{f}">{n}</a></li>' for f, _, n in NAV)
     legal = "".join(f'<a href="{b}legal/{f}">{n}</a>' for f, n in LEGAL)
+    legal += f'<a href="{b}{MIV}" target="_blank" rel="noopener" type="application/pdf">Manual da Marca (PDF)</a>'
     org = {"@type": "Organization", "name": "Iktus", "url": SITE + "/", "logo": SITE + "/assets/img/logo-iktus.png",
            "parentOrganization": {"@type": "Organization", "name": "DatacriticalTI", "url": "https://www.datacriticalti.com.br/"}}
     ld = {"@context": "https://schema.org", **org} if home else {
@@ -128,7 +130,7 @@ def pagina(arq):
    <p class="mb-1"><a href="tel:+551150215252">(11) 5021-5252</a> · <a href="{wa}" target="_blank" rel="noopener">WhatsApp (11) 93278-7401</a></p><p class="mb-0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></address></div>
   <nav class="col-lg-3" aria-label="Serviços no rodapé"><h2>Serviços</h2><ul role="list">{rodape}</ul></nav>
  </div></div>
- <div class="copy"><div class="container py-3 d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Iktus · Soluções tecnológicas para ambientes de missão crítica</span><nav class="legal-links" aria-label="Textos legais">{legal}</nav></div></div>
+ <div class="copy"><div class="container py-3 d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Iktus · Soluções tecnológicas para ambientes de missão crítica</span><nav class="legal-links" aria-label="Textos legais e marca">{legal}</nav></div></div>
 </footer>
 <script src="{b}assets/js/bootstrap.bundle.min.js" defer></script>
 </body>

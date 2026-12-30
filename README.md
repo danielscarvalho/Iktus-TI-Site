@@ -8,6 +8,7 @@ Site estático da **Iktus**, uma empresa DatacriticalTI: https://www.iktusti.com
 |---|---|
 | `src/paginas/` | Conteúdo de cada página (edite aqui) |
 | `src/legal/` | Política de Privacidade, Termos de Uso e Cookies (gerados em `legal/`) |
+| `docs/iktusTI-MIV-Plataforma-de-Marca.pdf` | Manual de Identidade Visual, com link no rodapé (para atualizar, substitua com o mesmo nome) |
 | `src/build.py` | Menu, cabeçalho, rodapé, contatos e SEO; gera as páginas da raiz |
 | `*.html`, `sitemap.xml`, `robots.txt` | Arquivos gerados, servidos pelo GitHub Pages |
 | `assets/css/iktus.css` | Cores, tipografia e componentes |
