@@ -1,6 +1,6 @@
 # Site da Iktus
 
-Site estático da **Iktus**, uma empresa DatacriticalTI: https://www.iktusit.com.br
+Site estático da **Iktus**, uma empresa DatacriticalTI: https://www.iktusti.com.br
 
 ## Estrutura
 
@@ -24,7 +24,7 @@ python3 -m http.server 8000   # http://localhost:8000
 ## Publicar
 
 1. **Settings > Pages**: Source `Deploy from a branch`, branch `main`, pasta `/ (root)`.
-2. No DNS de `iktusit.com.br`:
+2. No DNS de `iktusti.com.br`:
    - `www` · CNAME · `danielscarvalho.github.io`
    - domínio raiz · A · `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 3. De volta em **Settings > Pages**, marque **Enforce HTTPS** quando o certificado for emitido.

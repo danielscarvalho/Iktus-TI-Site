@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://www.iktusit.com.br"
+SITE = "https://www.iktusti.com.br"
 WHATSAPP = "5511932787401"
 EMAIL = "contato@datacriticalti.com.br"
 
