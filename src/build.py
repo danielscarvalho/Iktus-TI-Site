@@ -31,6 +31,8 @@ LEGAL = [
     ("cookies.html", "Cookies"),
 ]
 MIV = "docs/iktusTI-MIV-Plataforma-de-Marca.pdf"
+# tag do Google (Tag Manager + Analytics): primeira coisa do <head> em todas as páginas
+GOOGLE_TAG = (ROOT / "src/google-tag.html").read_text(encoding="utf-8").strip()
 NOMES = {f: n for f, _, n in NAV}
 
 
@@ -79,6 +81,7 @@ def pagina(arq):
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
+{GOOGLE_TAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tit}</title>
@@ -147,6 +150,7 @@ def pagina_legal(arq):
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
+{GOOGLE_TAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo} | Iktus</title>
