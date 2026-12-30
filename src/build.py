@@ -128,7 +128,7 @@ def pagina(arq):
    <p class="mb-1"><a href="tel:+551150215252">(11) 5021-5252</a> · <a href="{wa}" target="_blank" rel="noopener">WhatsApp (11) 93278-7401</a></p><p class="mb-0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></address></div>
   <nav class="col-lg-3" aria-label="Serviços no rodapé"><h2>Serviços</h2><ul role="list">{rodape}</ul></nav>
  </div></div>
- <div class="copy"><div class="container py-3 d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Iktus · Soluções para ambientes de missão crítica</span><nav class="legal-links" aria-label="Textos legais">{legal}</nav></div></div>
+ <div class="copy"><div class="container py-3 d-flex flex-wrap justify-content-between gap-2"><span>© 2026 Iktus · Soluções tecnológicas para ambientes de missão crítica</span><nav class="legal-links" aria-label="Textos legais">{legal}</nav></div></div>
 </footer>
 <script src="{b}assets/js/bootstrap.bundle.min.js" defer></script>
 </body>
